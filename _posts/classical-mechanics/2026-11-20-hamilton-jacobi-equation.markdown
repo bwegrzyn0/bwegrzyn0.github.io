@@ -8,7 +8,7 @@ category: "classical-mechanics"
 excerpt: "In the previous article we discussed canonical transformations and generating functions. In this one we will focus on actually finding transformations that greatly simplify Hamilton's equations and let us integrate the equations of motion."
 ---
 
-## Deriving the Hamilton-Jacobi equation
+### Deriving the Hamilton-Jacobi equation
 It would be really nice if we could find a canonical transformation from the coordinates $(q,p)$ to coordinates $(Q,P)$, where the new coordinates are constant. Then the new hamiltonian would be constant, and we can choose that constant to be $0$ for simplicity:
 \$$ \dot{Q}\_i = \frac{\partial \mathcal{K}}{\partial P_i} = 0 \rightarrow Q_i=\beta_i=const.\$$
 \$$ \dot{P}\_i = -\frac{\partial \mathcal{K}}{\partial Q_i} = 0 \rightarrow P_i=\alpha_i=const.\$$
@@ -18,7 +18,7 @@ As we know from the article on canonical transformations, for any type of genera
 Let us choose $S=F_2(q,P,t)$, so that we have
 \$$ \mathcal{H} = \mathcal{H}\left(q, \frac{\partial S}{\partial p}, t\right). \$$
 We plug this into the earlier expression to get the **Hamilton-Jacobi equation**:
-\$$ \mathcal{H}\left(q, \frac{\partial S}{\partial q}, t\right) + \frac{\partial S}{\partial t}=0. \$$
+\$$\boxed{ \mathcal{H}\left(q, \frac{\partial S}{\partial q}, t\right) + \frac{\partial S}{\partial t}=0} \$$
 By solving the equation we get the function $S(q,P,t)$, where $P_i=\alpha_i$ are constant. We then find:
 \$$ Q_i = \beta_i = \frac{\partial S}{\partial \alpha_i}. \$$
 In order to get the solution in the original coordinates, we will use the property:
@@ -57,6 +57,6 @@ As described before, we calculate $\beta_1$:
 where we pulled the partial derivative inside the integral. This is a standard $\arcsin$ integral:
 \$$ \frac{1}{\omega}\int d(m\omega q) \frac{1}{\sqrt{2m\alpha_1 - (m\omega q)^2}} = \frac{1}{\omega} \arcsin \frac{m\omega q}{\sqrt{2m\alpha_1}}. \$$
 We thus have
-\$$ q = \sqrt{ \frac{2E}{m\omega^2}}\sin\left(\omega t+\phi\right), \$$
+\$$ \boxed{q = \sqrt{ \frac{2E}{m\omega^2}}\sin\left(\omega t+\phi\right)} \$$
 where we replaced $\alpha_1$ by $E$ and $\omega\beta_1$ by $\phi$. If we wanted, we can calculate $p$ either the normal way from Hamilton's equations or by using
 \$$ p = \frac{\partial S}{\partial q}. \$$

@@ -8,7 +8,7 @@ category: "classical-mechanics"
 excerpt: "In this article we derive the Hamilton's equations both from the Lagrangian formulation, as well as directly from a variational principle. This enables us to develop the language of canonical transformations, which will prove themselves to be a powerful tool in future posts."
 ---
 
-## Hamilton's equations
+### Hamilton's equations
 Let's consider the total differential of the Lagrangian $\mathcal{L}=\mathcal{L}(q, \dot{q}, t)$, where $q_i$ are generalized coordinates:
 \$$ d\mathcal{L} = \frac{\partial \mathcal{L}}{\partial q_i} dq_i + \frac{\partial \mathcal{L}}{\partial \dot{q}\_i} d\dot{q}\_i + \frac{\partial\mathcal{L}}{\partial t} dt. \$$
 We make use of Einstein's summation convention, where we sum over any repeated index, so here $i$. We can make use of the definition of the momentum $p_i$ conjugate to the variable $q_i$:
@@ -26,8 +26,7 @@ Let us define the **Hamiltonian** as
 Its total differential is then
 \$$ d\mathcal{H} = -\dot{p}\_i dq_i + \dot{q}\_i dp_i - \frac{\partial\mathcal{L}}{\partial t} dt, \$$
 from which the following relations, known as **Hamilton's equations** follow:
-\$$ \dot{p}\_i=-\frac{\partial\mathcal{H}}{\partial q_i}, \$$
-\$$ \dot{q}\_i=\frac{\partial\mathcal{H}}{\partial p_i}. \$$
+\$$ \boxed{\begin{gathered} \dot{p}\_i=-\frac{\partial\mathcal{H}}{\partial q_i} \\\\ \dot{q}\_i=\frac{\partial\mathcal{H}}{\partial p_i} \end{gathered}} \$$
 We also have an additional relation:
 \$$ \left( \frac{\partial\mathcal{H}}{\partial t} \right)\_{p,q} = -\left( \frac{\partial\mathcal{L}}{\partial t} \right)\_{p,q}, \$$
 with $p$ and $q$ held constant. Time is a certain parameter that both $\mathcal{H}$ and $\mathcal{L}$ depend upon. However, it could be any other parameter $\lambda$, which can be easily introduced into the total differential and the same relationship can be proven to hold for it.
@@ -51,9 +50,9 @@ Evaluating those derivatives gives back Hamilton's equations, which is left as a
 
 The most important point is to consider what happens, when we add $dF/dt$, where $F=F(q,p,t)$ to the integrand. We have then an additional term:
 \$$ \delta\int_{t_1}^{t_2} \frac{dF}{dt}\,dt = \delta\left(F(q(t_2), p(t_2), t_2) - F(q(t_1), p(t_1), t_1)\right), \$$
-which follows from the fundamental theorem of calculus. The vartiation of $t_1$ and $t_2$ is obviously zero by definition, as well as $\delta q(t_1)=\delta q(t_2)=0$. If we additionally assume that $\delta p(t_1)=\delta p(t_2) =0$, we can say that the variation of the parentheses is zero (as $F$ changes only with $q$, $p$ or $t$). This means that we can add an arbitrary function $dF/dt$ to modified Hamilton's principle and it won't make a difference. This is a key observation, which will allow us to check, whether a transformation is canonical.
+which follows from the fundamental theorem of calculus. The vartiation of $t_1$ and $t_2$ is obviously zero by definition, as well as $\delta q(t_1)=\delta q(t_2)=0$. If we additionally assume that $\delta p(t_1)=\delta p(t_2) =0$, we can say that the variation of the parentheses is zero (as $F$ changes only with $q$, $p$ or $t$). This means that **we can add an arbitrary function $dF/dt$ to modified Hamilton's principle and it won't make a difference.** This is a key observation, which will allow us to check, whether a transformation is canonical.
 
-## Canonical transformations
+### Canonical transformations & generating functions
 A **canonical transformation** is a transformation from $(q, p, t)$ to another set of variables $(Q, P, t)$, which preserves the form of Hamilton's equations. This means that if
 \$$ \dot{q}\_i = \frac{\partial \mathcal{H}}{\partial p_i} \$$
 \$$ \dot{p}\_i = -\frac{\partial \mathcal{H}}{\partial q_i}, \$$
@@ -73,10 +72,9 @@ The function, in general, depends on all old and new canonical variables plus ti
 **1)** $F=F_1(q,Q,t)$. This gives us
 \$$ \dot{q}\_i p_i - \mathcal{H}(q, p, t) = \dot{Q}\_i P_i - \mathcal{K}(Q, P, t) + \frac{\partial F}{\partial q_i}\dot{q}\_i + \frac{\partial F}{\partial Q_i}\dot{Q}\_i + \frac{\partial F}{\partial t}. \$$
 By comparing terms we can see that
-\$$ p_i = \frac{\partial F_1}{\partial q_i} \$$
-\$$ P_i = -\frac{\partial F_1}{\partial Q_i}. \$$
+\$$ \boxed{\begin{gathered} p_i = \frac{\partial F_1}{\partial q_i} \\\\ P_i = -\frac{\partial F_1}{\partial Q_i} \end{gathered}} \$$
 This leaves us with
-\$$ \mathcal{K} = \mathcal{H} + \frac{\partial F_1}{\partial t}. \$$
+\$$ \boxed{\mathcal{K} = \mathcal{H} + \frac{\partial F_1}{\partial t}.} \$$
 
 How do we make use of such a function? We can use it to check, whether a given transformation is canonical, i.e. if it satisfies the above conditions. We can also come up with new generating functions and create new canonical transformations. To get the transformation equations from $F_1$, we can use the first equation, which gives us $p_i = p_i(q, Q, t)$ to solve for $Q$ and then use $P_i=P_i(q, Q, t)$.
 
@@ -103,22 +101,16 @@ We can thus see that $f=f(Q, P)$, where we got rid of $p$, because it changes co
 This means that for a generating function of the form
 \$$ F = F_2(q,P,t) - Q_i P_i \$$
 what follows is:
-\$$ p_i = \frac{\partial F_2}{\partial q_i}, \$$
-\$$ Q_i = \frac{\partial F_2}{\partial P_i}, \$$
-\$$ \mathcal{K} = \mathcal{H} + \frac{\partial F_2}{\partial t}. \$$
+\$$ \boxed{\begin{gathered} p_i = \frac{\partial F_2}{\partial q_i} \\\\ Q_i = \frac{\partial F_2}{\partial P_i} \\\\ \mathcal{K} = \mathcal{H} + \frac{\partial F_2}{\partial t} \end{gathered}} \$$
 
 **3)** We can repeat the same prodecure for a function $F_3(p, Q, t)$. In order to be able to match terms we must have $F=F_3(p,Q,t)+f(q,p,Q,P,t)$. We then discover that 
 \$$ \frac{\partial f}{\partial q_i}=p_i, \$$
 from which we have $f=q_i p_i+f_1(p,Q,P,t)$. We take $f_1$ to be independent of time, $p$ and $Q$, as those are already included in $F_3$. This leaves us with
 \$$ \frac{\partial f}{\partial P_i} =0, \$$
 so we have $F=F_3(p,Q,t)+p_i q_i$. The following equalities are then satisfied:
-\$$ \mathcal{K} = \mathcal{H} + \frac{\partial F_3}{\partial t}, \$$
-\$$ q_i = -\frac{\partial F_3}{\partial p_i}, \$$
-\$$ P_i = -\frac{\partial F_3}{\partial Q_i}. \$$
+\$$ \boxed{\begin{gathered} q_i = -\frac{\partial F_3}{\partial p_i} \\\\ P_i = -\frac{\partial F_3}{\partial Q_i} \\\\ \mathcal{K} = \mathcal{H} + \frac{\partial F_3}{\partial t} \end{gathered}} \$$
 
-**4)** The last type is $F=F_4(p,P,t)-Q_iP_i+q_ip_i$, so a combination of the previous ones (exactly, a Legendre transformation). As we can guess, we must have
-\$$ \mathcal{K} = \mathcal{H} + \frac{\partial F_4}{\partial t}, \$$
-\$$ q_i = -\frac{\partial F_4}{\partial p_i}, \$$
-\$$ Q_i = \frac{\partial F_4}{\partial Q_i}. \$$
+**4)** The last type is $F=F_4(p,P,t)-Q_iP_i+q_ip_i$, so a combination of the previous ones (to be exact, a Legendre transformation). As we can guess, we must have
+\$$ \boxed{\begin{gathered} q_i = -\frac{\partial F_4}{\partial p_i} \\\\ Q_i = \frac{\partial F_4}{\partial P_i} \\\\ \mathcal{K} = \mathcal{H} + \frac{\partial F_4}{\partial t} \end{gathered}} \$$
 
 

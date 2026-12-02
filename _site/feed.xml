@@ -1,4 +1,59 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-11-20T14:24:48+01:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">bwegrzyn0.github.io</title><subtitle>Physics &amp; programming </subtitle><entry><title type="html">Hamilton-Jacobi equation</title><link href="http://localhost:4000/classical-mechanics/hamilton-jacobi-equation" rel="alternate" type="text/html" title="Hamilton-Jacobi equation" /><published>2026-11-20T00:00:00+01:00</published><updated>2026-11-20T00:00:00+01:00</updated><id>http://localhost:4000/classical-mechanics/hamilton-jacobi-equation</id><content type="html" xml:base="http://localhost:4000/classical-mechanics/hamilton-jacobi-equation"><![CDATA[<h2 id="deriving-the-hamilton-jacobi-equation">Deriving the Hamilton-Jacobi equation</h2>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-12-02T13:15:38+01:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">bwegrzyn0.github.io</title><subtitle>Physics &amp; programming </subtitle><entry><title type="html">Relativistic aberration of light</title><link href="http://localhost:4000/special-relativity/relativistic-aberration-of-light" rel="alternate" type="text/html" title="Relativistic aberration of light" /><published>2026-12-02T00:00:00+01:00</published><updated>2026-12-02T00:00:00+01:00</updated><id>http://localhost:4000/special-relativity/relativistic-aberration-of-light</id><content type="html" xml:base="http://localhost:4000/special-relativity/relativistic-aberration-of-light"><![CDATA[<h3 id="the-relativistic-velocity-transformation">The relativistic velocity transformation</h3>
+<p>Consider a frame of reference $K$, which is oriented in such a way that the incoming light ray is in the $xy$ plane (Figure 1a). We consider a second reference frame, $K’$, which is oriented in the same way as $K$ and is moving with velocity $V$ w.r.t. $K$ along the $x,x’$ axis. This configuration means no loss of generality, even though the $x$ axis is fixed to be parallel to $V$. It is because we can always rotate the coordinate system around the $x$ axis so that the light ray lies in the $xy$ plane (Figure 1b).</p>
+<p align="center">
+<img src="/assets/images/special-relativity/light-aberration/fig1.svg" width="500" />
+<img src="/assets/images/special-relativity/light-aberration/fig2.svg" width="500" />
+<br />
+<em>Fig. 1</em>
+</p>
+
+<p>Now consider the <a href="/special-relativity/derivation-of-the-lorentz-transformation">Lorentz transformation</a>:
+$$ x’=\Gamma(x-Vt) $$
+$$ t’=\Gamma\left(t- \frac{V}{c^2}x\right) $$
+$$ y’=y $$
+$$ z’=z, $$
+where $\Gamma=\sqrt{1-V^2/c^2}$. We take the total derivative of the first and second equation:
+$$ dx’ =\Gamma (dx-Vdt) $$
+$$ dt’ =\Gamma \left(dt - \frac{V}{c^2}dx\right). $$
+As we know the velocity of a body in $K$ is $v_x=dx/dt$ and in $K’$ it is $v_x’=dx’/dt’$. Thus,
+$$ v_x’ = \frac{dx-Vdt}{dt- \frac{V}{c^2}dx} = \frac{v_x - V}{1 - \frac{Vv_x}{c^2}}. $$
+For the other axes we have
+$$ v_y’ = \frac{dy’}{dt’} = \frac{dy}{\Gamma(dt- \frac{V}{c^2}dx)} = \frac{v_y}{\Gamma(1- \frac{Vv_x}{c^2})} $$
+and by analogy for $z$:
+$$ v_z’ = \frac{v_z}{\Gamma(1- \frac{Vv_x}{c^2})}. $$
+This is the <strong>relativistic velocity tranformation</strong>.</p>
+
+<h3 id="deriving-the-angle-of-aberration">Deriving the angle of aberration</h3>
+<p>In the configuration described at the beginning of the article, we assumed that the light ray is travelling in the $xy$ plane (which is also the $x’y’$ plane). Because of this, we can say that $z=z’=0$ and thus $v_z=v_z’=0$. Let us now introduce the angle $\theta$ in the $K$ frame, as shown in Figure 2. The speed of light is $c$ (we assume to be in vacuum) and thus
+$$ v_x = c\cos\theta,\, v_y = c\sin\theta. $$
+We introduce an analogous angle $\theta’$ in the $K’$ frame. We now plug this into the relativistic velocity transformation. We will use the equation with $v_x$ and $v_x’$, so:
+$$ c\cos\theta’ = \frac{c\cos\theta - V}{1 - \frac{V}{c}\cos\theta}, $$
+so
+$$ \boxed{ \cos\theta’ = \frac{\cos\theta - B}{1 - B\cos\theta}} $$
+where $B=V/c$.</p>
+
+<p align="center">
+<img src="/assets/images/special-relativity/light-aberration/fig3.svg" width="500" />
+<br />
+<em>Fig. 2</em>
+</p>
+
+<p>We are interested in deriving the formula for $\Delta\theta$ when $V$ is small compared to $c$. In order to do this, we will first calculate $\tan\theta’$ and then $\sin\theta’$. A known identity is:
+$$ 1+\tan^2\theta’ = \frac{1}{\cos^2\theta’}. $$
+We rearrange it to get
+$$ \tan^2\theta’ = \frac{\left(1-B\cos\theta\right)^2}{(\cos\theta-B)^2}-1= $$
+$$ = \frac{1-2B\cos\theta+B^2\cos^2\theta-\cos^2\theta+2B\cos\theta-B^2}{\cos^2\theta-2B\cos\theta+B^2} = $$
+$$ = \frac{\sin^2\theta(1-B^2)}{(\cos\theta-B)^2}. $$
+We then use this to calculate the sine:
+$$ \sin\theta’ =\tan\theta’\cos\theta’ = \frac{\sin\theta\sqrt{1-B^2}}{\cos\theta-B} \frac{\cos\theta-B}{1-B\cos\theta}. $$
+This simplifies to
+$$ \sin\theta’ = \frac{\Gamma \sin\theta}{1-B\cos\theta}. $$
+We will ignore terms of order $B^2$ and more. $\Gamma\approx 1 - \frac{1}{2}B^2$, so we can say $\Gamma\approx 1$ and this gives us
+$$ \sin\theta’ \approx \sin\theta\left(1+B\cos\theta\right). $$
+As we know,
+$$ \sin\theta’\approx \sin\theta+\Delta\theta\cos\theta, $$
+so we arrive at the final formula:
+$$ \boxed{\Delta\theta\approx B\sin\theta} $$</p>]]></content><author><name></name></author><category term="special-relativity" /><summary type="html"><![CDATA[We derive the exact formula for aberration of light directly from the Lorentz transformation. We also derive an approximate formula for the viewing angle change for velocities much smaller than the speed of light.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://localhost:4000/assets/images/special-relativity/light-aberration/fig2.svg" /><media:content medium="image" url="http://localhost:4000/assets/images/special-relativity/light-aberration/fig2.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Hamilton-Jacobi equation</title><link href="http://localhost:4000/classical-mechanics/hamilton-jacobi-equation" rel="alternate" type="text/html" title="Hamilton-Jacobi equation" /><published>2026-11-20T00:00:00+01:00</published><updated>2026-11-20T00:00:00+01:00</updated><id>http://localhost:4000/classical-mechanics/hamilton-jacobi-equation</id><content type="html" xml:base="http://localhost:4000/classical-mechanics/hamilton-jacobi-equation"><![CDATA[<h3 id="deriving-the-hamilton-jacobi-equation">Deriving the Hamilton-Jacobi equation</h3>
 <p>It would be really nice if we could find a canonical transformation from the coordinates $(q,p)$ to coordinates $(Q,P)$, where the new coordinates are constant. Then the new hamiltonian would be constant, and we can choose that constant to be $0$ for simplicity:
 $$ \dot{Q}_i = \frac{\partial \mathcal{K}}{\partial P_i} = 0 \rightarrow Q_i=\beta_i=const.$$
 $$ \dot{P}_i = -\frac{\partial \mathcal{K}}{\partial Q_i} = 0 \rightarrow P_i=\alpha_i=const.$$</p>
@@ -8,7 +63,7 @@ $$ \mathcal{K} = \mathcal{H} + \frac{\partial S}{\partial t} = 0. $$
 Let us choose $S=F_2(q,P,t)$, so that we have
 $$ \mathcal{H} = \mathcal{H}\left(q, \frac{\partial S}{\partial p}, t\right). $$
 We plug this into the earlier expression to get the <strong>Hamilton-Jacobi equation</strong>:
-$$ \mathcal{H}\left(q, \frac{\partial S}{\partial q}, t\right) + \frac{\partial S}{\partial t}=0. $$
+$$\boxed{ \mathcal{H}\left(q, \frac{\partial S}{\partial q}, t\right) + \frac{\partial S}{\partial t}=0} $$
 By solving the equation we get the function $S(q,P,t)$, where $P_i=\alpha_i$ are constant. We then find:
 $$ Q_i = \beta_i = \frac{\partial S}{\partial \alpha_i}. $$
 In order to get the solution in the original coordinates, we will use the property:
@@ -47,9 +102,9 @@ $$ \beta_1 = \frac{\partial S}{\partial \alpha_1} = -t + \int dq \frac{\partial}
 where we pulled the partial derivative inside the integral. This is a standard $\arcsin$ integral:
 $$ \frac{1}{\omega}\int d(m\omega q) \frac{1}{\sqrt{2m\alpha_1 - (m\omega q)^2}} = \frac{1}{\omega} \arcsin \frac{m\omega q}{\sqrt{2m\alpha_1}}. $$
 We thus have
-$$ q = \sqrt{ \frac{2E}{m\omega^2}}\sin\left(\omega t+\phi\right), $$
+$$ \boxed{q = \sqrt{ \frac{2E}{m\omega^2}}\sin\left(\omega t+\phi\right)} $$
 where we replaced $\alpha_1$ by $E$ and $\omega\beta_1$ by $\phi$. If we wanted, we can calculate $p$ either the normal way from Hamilton’s equations or by using
-$$ p = \frac{\partial S}{\partial q}. $$</p>]]></content><author><name></name></author><category term="classical-mechanics" /><summary type="html"><![CDATA[In the previous article we discussed canonical transformations and generating functions. In this one we will focus on actually finding transformations that greatly simplify Hamilton's equations and let us integrate the equations of motion.]]></summary></entry><entry><title type="html">Canonical transformations</title><link href="http://localhost:4000/classical-mechanics/canonical-transformations" rel="alternate" type="text/html" title="Canonical transformations" /><published>2026-11-09T00:00:00+01:00</published><updated>2026-11-09T00:00:00+01:00</updated><id>http://localhost:4000/classical-mechanics/canonical-transformations</id><content type="html" xml:base="http://localhost:4000/classical-mechanics/canonical-transformations"><![CDATA[<h2 id="hamiltons-equations">Hamilton’s equations</h2>
+$$ p = \frac{\partial S}{\partial q}. $$</p>]]></content><author><name></name></author><category term="classical-mechanics" /><summary type="html"><![CDATA[In the previous article we discussed canonical transformations and generating functions. In this one we will focus on actually finding transformations that greatly simplify Hamilton's equations and let us integrate the equations of motion.]]></summary></entry><entry><title type="html">Canonical transformations</title><link href="http://localhost:4000/classical-mechanics/canonical-transformations" rel="alternate" type="text/html" title="Canonical transformations" /><published>2026-11-09T00:00:00+01:00</published><updated>2026-11-09T00:00:00+01:00</updated><id>http://localhost:4000/classical-mechanics/canonical-transformations</id><content type="html" xml:base="http://localhost:4000/classical-mechanics/canonical-transformations"><![CDATA[<h3 id="hamiltons-equations">Hamilton’s equations</h3>
 <p>Let’s consider the total differential of the Lagrangian $\mathcal{L}=\mathcal{L}(q, \dot{q}, t)$, where $q_i$ are generalized coordinates:
 $$ d\mathcal{L} = \frac{\partial \mathcal{L}}{\partial q_i} dq_i + \frac{\partial \mathcal{L}}{\partial \dot{q}_i} d\dot{q}_i + \frac{\partial\mathcal{L}}{\partial t} dt. $$
 We make use of Einstein’s summation convention, where we sum over any repeated index, so here $i$. We can make use of the definition of the momentum $p_i$ conjugate to the variable $q_i$:
@@ -67,8 +122,7 @@ $$ \mathcal{H}\equiv\mathcal{H}(q, p, t) = p_i\dot{q}_i - \mathcal{L}. $$
 Its total differential is then
 $$ d\mathcal{H} = -\dot{p}_i dq_i + \dot{q}_i dp_i - \frac{\partial\mathcal{L}}{\partial t} dt, $$
 from which the following relations, known as <strong>Hamilton’s equations</strong> follow:
-$$ \dot{p}_i=-\frac{\partial\mathcal{H}}{\partial q_i}, $$
-$$ \dot{q}_i=\frac{\partial\mathcal{H}}{\partial p_i}. $$
+$$ \boxed{\begin{gathered} \dot{p}_i=-\frac{\partial\mathcal{H}}{\partial q_i} \\ \dot{q}_i=\frac{\partial\mathcal{H}}{\partial p_i} \end{gathered}} $$
 We also have an additional relation:
 $$ \left( \frac{\partial\mathcal{H}}{\partial t} \right)_{p,q} = -\left( \frac{\partial\mathcal{L}}{\partial t} \right)_{p,q}, $$
 with $p$ and $q$ held constant. Time is a certain parameter that both $\mathcal{H}$ and $\mathcal{L}$ depend upon. However, it could be any other parameter $\lambda$, which can be easily introduced into the total differential and the same relationship can be proven to hold for it.</p>
@@ -92,9 +146,9 @@ Evaluating those derivatives gives back Hamilton’s equations, which is left as
 
 <p>The most important point is to consider what happens, when we add $dF/dt$, where $F=F(q,p,t)$ to the integrand. We have then an additional term:
 $$ \delta\int_{t_1}^{t_2} \frac{dF}{dt}\,dt = \delta\left(F(q(t_2), p(t_2), t_2) - F(q(t_1), p(t_1), t_1)\right), $$
-which follows from the fundamental theorem of calculus. The vartiation of $t_1$ and $t_2$ is obviously zero by definition, as well as $\delta q(t_1)=\delta q(t_2)=0$. If we additionally assume that $\delta p(t_1)=\delta p(t_2) =0$, we can say that the variation of the parentheses is zero (as $F$ changes only with $q$, $p$ or $t$). This means that we can add an arbitrary function $dF/dt$ to modified Hamilton’s principle and it won’t make a difference. This is a key observation, which will allow us to check, whether a transformation is canonical.</p>
+which follows from the fundamental theorem of calculus. The vartiation of $t_1$ and $t_2$ is obviously zero by definition, as well as $\delta q(t_1)=\delta q(t_2)=0$. If we additionally assume that $\delta p(t_1)=\delta p(t_2) =0$, we can say that the variation of the parentheses is zero (as $F$ changes only with $q$, $p$ or $t$). This means that <strong>we can add an arbitrary function $dF/dt$ to modified Hamilton’s principle and it won’t make a difference.</strong> This is a key observation, which will allow us to check, whether a transformation is canonical.</p>
 
-<h2 id="canonical-transformations">Canonical transformations</h2>
+<h3 id="canonical-transformations--generating-functions">Canonical transformations &amp; generating functions</h3>
 <p>A <strong>canonical transformation</strong> is a transformation from $(q, p, t)$ to another set of variables $(Q, P, t)$, which preserves the form of Hamilton’s equations. This means that if
 $$ \dot{q}_i = \frac{\partial \mathcal{H}}{\partial p_i} $$
 $$ \dot{p}_i = -\frac{\partial \mathcal{H}}{\partial q_i}, $$
@@ -114,10 +168,9 @@ The function, in general, depends on all old and new canonical variables plus ti
 <p><strong>1)</strong> $F=F_1(q,Q,t)$. This gives us
 $$ \dot{q}_i p_i - \mathcal{H}(q, p, t) = \dot{Q}_i P_i - \mathcal{K}(Q, P, t) + \frac{\partial F}{\partial q_i}\dot{q}_i + \frac{\partial F}{\partial Q_i}\dot{Q}_i + \frac{\partial F}{\partial t}. $$
 By comparing terms we can see that
-$$ p_i = \frac{\partial F_1}{\partial q_i} $$
-$$ P_i = -\frac{\partial F_1}{\partial Q_i}. $$
+$$ \boxed{\begin{gathered} p_i = \frac{\partial F_1}{\partial q_i} \\ P_i = -\frac{\partial F_1}{\partial Q_i} \end{gathered}} $$
 This leaves us with
-$$ \mathcal{K} = \mathcal{H} + \frac{\partial F_1}{\partial t}. $$</p>
+$$ \boxed{\mathcal{K} = \mathcal{H} + \frac{\partial F_1}{\partial t}.} $$</p>
 
 <p>How do we make use of such a function? We can use it to check, whether a given transformation is canonical, i.e. if it satisfies the above conditions. We can also come up with new generating functions and create new canonical transformations. To get the transformation equations from $F_1$, we can use the first equation, which gives us $p_i = p_i(q, Q, t)$ to solve for $Q$ and then use $P_i=P_i(q, Q, t)$.</p>
 
@@ -144,23 +197,17 @@ $$ f(Q,P) = -Q_i P_i. $$
 This means that for a generating function of the form
 $$ F = F_2(q,P,t) - Q_i P_i $$
 what follows is:
-$$ p_i = \frac{\partial F_2}{\partial q_i}, $$
-$$ Q_i = \frac{\partial F_2}{\partial P_i}, $$
-$$ \mathcal{K} = \mathcal{H} + \frac{\partial F_2}{\partial t}. $$</p>
+$$ \boxed{\begin{gathered} p_i = \frac{\partial F_2}{\partial q_i} \\ Q_i = \frac{\partial F_2}{\partial P_i} \\ \mathcal{K} = \mathcal{H} + \frac{\partial F_2}{\partial t} \end{gathered}} $$</p>
 
 <p><strong>3)</strong> We can repeat the same prodecure for a function $F_3(p, Q, t)$. In order to be able to match terms we must have $F=F_3(p,Q,t)+f(q,p,Q,P,t)$. We then discover that 
 $$ \frac{\partial f}{\partial q_i}=p_i, $$
 from which we have $f=q_i p_i+f_1(p,Q,P,t)$. We take $f_1$ to be independent of time, $p$ and $Q$, as those are already included in $F_3$. This leaves us with
 $$ \frac{\partial f}{\partial P_i} =0, $$
 so we have $F=F_3(p,Q,t)+p_i q_i$. The following equalities are then satisfied:
-$$ \mathcal{K} = \mathcal{H} + \frac{\partial F_3}{\partial t}, $$
-$$ q_i = -\frac{\partial F_3}{\partial p_i}, $$
-$$ P_i = -\frac{\partial F_3}{\partial Q_i}. $$</p>
+$$ \boxed{\begin{gathered} q_i = -\frac{\partial F_3}{\partial p_i} \\ P_i = -\frac{\partial F_3}{\partial Q_i} \\ \mathcal{K} = \mathcal{H} + \frac{\partial F_3}{\partial t} \end{gathered}} $$</p>
 
-<p><strong>4)</strong> The last type is $F=F_4(p,P,t)-Q_iP_i+q_ip_i$, so a combination of the previous ones (exactly, a Legendre transformation). As we can guess, we must have
-$$ \mathcal{K} = \mathcal{H} + \frac{\partial F_4}{\partial t}, $$
-$$ q_i = -\frac{\partial F_4}{\partial p_i}, $$
-$$ Q_i = \frac{\partial F_4}{\partial Q_i}. $$</p>]]></content><author><name></name></author><category term="classical-mechanics" /><summary type="html"><![CDATA[In this article we derive the Hamilton's equations both from the Lagrangian formulation, as well as directly from a variational principle. This enables us to develop the language of canonical transformations, which will prove themselves to be a powerful tool in future posts.]]></summary></entry><entry><title type="html">Derivation of the Lorentz transformation</title><link href="http://localhost:4000/special-relativity/derivation-of-the-lorentz-transformation" rel="alternate" type="text/html" title="Derivation of the Lorentz transformation" /><published>2026-08-19T00:00:00+02:00</published><updated>2026-08-19T00:00:00+02:00</updated><id>http://localhost:4000/special-relativity/derivation-of-the-lorentz-transformation</id><content type="html" xml:base="http://localhost:4000/special-relativity/derivation-of-the-lorentz-transformation"><![CDATA[<h3 id="the-postulates">The postulates</h3>
+<p><strong>4)</strong> The last type is $F=F_4(p,P,t)-Q_iP_i+q_ip_i$, so a combination of the previous ones (to be exact, a Legendre transformation). As we can guess, we must have
+$$ \boxed{\begin{gathered} q_i = -\frac{\partial F_4}{\partial p_i} \\ Q_i = \frac{\partial F_4}{\partial P_i} \\ \mathcal{K} = \mathcal{H} + \frac{\partial F_4}{\partial t} \end{gathered}} $$</p>]]></content><author><name></name></author><category term="classical-mechanics" /><summary type="html"><![CDATA[In this article we derive the Hamilton's equations both from the Lagrangian formulation, as well as directly from a variational principle. This enables us to develop the language of canonical transformations, which will prove themselves to be a powerful tool in future posts.]]></summary></entry><entry><title type="html">Derivation of the Lorentz transformation</title><link href="http://localhost:4000/special-relativity/derivation-of-the-lorentz-transformation" rel="alternate" type="text/html" title="Derivation of the Lorentz transformation" /><published>2026-08-19T00:00:00+02:00</published><updated>2026-08-19T00:00:00+02:00</updated><id>http://localhost:4000/special-relativity/derivation-of-the-lorentz-transformation</id><content type="html" xml:base="http://localhost:4000/special-relativity/derivation-of-the-lorentz-transformation"><![CDATA[<h3 id="the-postulates">The postulates</h3>
 <p><strong>Postulate I:</strong> The laws of physics are independent of the chosen inertial frame of reference. <br />
 <strong>Postulate II:</strong> The speed of light in vacuum is the same in every direction and in every point of a given intertial frame of reference. It is identical for all inertial frames of reference.</p>
 
@@ -1070,116 +1117,4 @@ co znacznie lepiej odpowiada rzeczywistej wartości (stwierdzonej na podstawie s
       <p>Wszystkie dane pochodzą z: Karttunen, H., Kröger, P., Oja, H., Poutanen, M., Donner, K. J., &amp; Pwn, W. N. (2020). Astronomia ogólna, Tabela C.9 i C.11. <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
   </ol>
-</div>]]></content><author><name></name></author><category term="polish" /><summary type="html"><![CDATA[Czy możliwe jest, aby na którejkolwiek z planet Układu Słonecznego Słońce zaszło, a następnie od razu wzeszło, wszystko po zachodniej stronie nieba? Aby zjawisko takie miało miejsce, chwilowa prędkość ruchu Słońca po ekliptyce planety musi być większa niż prędkość obrotu sfery niebieskiej, wynikającej z obrotu planety wokół własnej osi.]]></summary></entry><entry><title type="html">Wyznaczanie promienia oribty Jowisza</title><link href="http://localhost:4000/polish/wyznaczanie-promienia-orbity-jowisza" rel="alternate" type="text/html" title="Wyznaczanie promienia oribty Jowisza" /><published>2026-02-08T00:00:00+01:00</published><updated>2026-02-08T00:00:00+01:00</updated><id>http://localhost:4000/polish/wyznaczanie-promienia-orbity-jowisza</id><content type="html" xml:base="http://localhost:4000/polish/wyznaczanie-promienia-orbity-jowisza"><![CDATA[<p>Naszym celem jest wyznaczenie promienia oribty Jowisza na podstawie dwóch zdjęć, na których planeta ta jest widoczna na tle pobliskich gwiazd, wykonanych w odstępie nieco ponad roku.</p>
-
-<p align="center">
-<img src="/assets/images/2026-02-08/23_11_2024.jpg" width="500" />
-<img src="/assets/images/2026-02-08/05_02_2026.jpg" width="500" /> <br /> <br />
-<em> (a) Niebo dnia 23.11.2024 (b) Niebo dnia 05.02.2026 </em>
-</p>
-
-<h2 id="współrzędne-równikowe-i-ekliptyczne-jowisza">Współrzędne równikowe i ekliptyczne Jowisza</h2>
-<p>Na zdjęciu a) Jowisz znajduje się tuż obok gwiazdy w niewielkim ,,trójkącie’’ w gwiazdozbiorze Byka. Odnajdując tę gwiazdę w atlasie możemy z łatwością nanieść obok niej położenie planety i odczytać współrzędne równikowe, co daje
-$$ (\alpha_1, \delta_1) = (5^h07^m, 22\degree 24’). $$</p>
-
-<p>Na zdjęciu b) z łatwością odnajdujemy 2 pary gwiazd takie, że poprowadzone przez nie proste przecinają się w położeniu Jowisza: $\delta$ Gem i $\varepsilon$ Gem oraz $\zeta$ Gem i gwiazda leżąca pomiędzy $\delta$ Gem i $\iota$ Gem. Prowadząc wspomniane proste w atlasie i odczytując współrzędne punktu przecięcia otrzymujemy
-$$ (\alpha_2, \delta_2) = (7^h12^m, 22\degree 33’). $$</p>
-
-<p align="center">
-<img src="/assets/images/2026-02-08/atlas.jpg" width="700" /> <br />
-<em>Fragment atlasu nieba z zaznaczonymi położeniami Jowisza</em>
-</p>
-
-<p align="center">
-<img src="/assets/images/2026-01-28/sfer1.svg" width="500" /> <br /> <br />
-<em>BN - biegun niebieski, BE - biegun ekliptyczny</em>
-</p>
-
-<p>Znając współrzędne równikowe Jowisza i korzystając z trójkąta paralaktycznego przedstawionego na powyższym rysunku, możemy wyznaczyć współrzędne ekliptyczne planety.</p>
-
-<p>Z twierdzenia cosinusów:
-$$ \sin\beta=\cos\varepsilon\sin\delta-\sin\varepsilon\cos\delta\sin\alpha, $$
-a z twierdzenia sinusów:
-$$ \cos\lambda= \frac{\cos\alpha \cos\delta}{\cos\beta}. $$</p>
-
-<p>Wstawiając współrzędne równikowe otrzymujemy:
-$$ (\lambda_1, \beta_1) = (77.77\degree, -0.44\degree) $$
-oraz
-$$ (\lambda_2, \beta_2) = (106.58\degree, 0.18\degree). $$</p>
-
-<p>Widzimy, że szerokość ekliptyczna planety jest stale bliska $0\degree$, więc słuszne będzie przybliżenie, że jej oribta leży w płaszczyźnie ekliptyki.</p>
-
-<h2 id="promień-oribty-jowisza">Promień oribty Jowisza</h2>
-<p align="center">
-<img src="/assets/images/2026-02-08/rys.svg" width="700" /> <br />
-</p>
-<p>Założymy, że oribta Jowisza wokół Słońca jest okręgiem o promieniu $r_j$, a orbita Ziemi jest okręgiem o promieniu $r_z=1.0 \text{au}$. Dla trójkąta z powyższego rysunku możemy zapisać twierdzenie sinusów (kąt rozwarty trójkąta to $\pi-\lambda_j+\lambda_z-\pi$ - przenosimy kąt $\lambda_z-\pi$ jako wierzchołkowy, a następnie naprzemianległy):
-$$ \frac{\sin\theta}{d_j}= \frac{\sin(\lambda_z-\lambda_j)}{r_j} $$ 
-i twierdzenie cosinusów:
-$$ d_j = \sqrt{r_z^2+r_j^2-2r_z r_j\cos\theta}, $$
-skąd
-$$ \theta=\arcsin\left( \frac{\sqrt{r_z^2+r_j^2-2r_z r_j\cos\theta}}{r_j}\sin(\lambda_z-\lambda_j)\right). $$
-Równanie w powyższej postaci można łatwo rozwiązać iteracją prostą. Tak naprawdę mamy 2 równania, jedno dla każdej z dat. $\lambda_j$ znamy, potrzebujemy jedynie $\lambda_z$. Znając dzień roku, $t$, możemy wznaczyć $\lambda_z$ ze wzoru:
-$$ \lambda_z = \frac{2\pi}{365.25^d}(t-80^d), $$
-gdzie $80^d$ wynika z faktu, że równonoc wiosenna ma miejsce $80$-tego dnia roku. Brakuje nam jednego równania łączącego kąty $\theta_1$ i $\theta_2$ (dla poszczególnych dat) z $r_j$. Będzie to <a href="https://bwegrzyn0.github.io/mechanika/prawa-keplera" target="_blank">3 prawo Keplera</a>. Okres orbity Jowisza (w jednostkach au i yr) to
-$$ P_j=\sqrt{r_j^3}, $$
-a w czasie $\Delta t$ (pomiędzy wykonaniem zdjęć) Jowisz przebył kąt $\theta_2+\lambda_{z2}-180\degree-\theta_1-\lambda_{z1}+180\degree=\theta_2+\lambda_{z2}-\theta_1-\lambda_{z1}$. Stąd
-$$ \theta_2-\theta_1= \frac{2\pi}{P_j}\Delta t, $$
-więc
-$$ r_j = \sqrt[3]{\left( \frac{2\pi\Delta t}{\theta_2+\lambda_{z2}-\theta_1-\lambda_{z1}}\right)^2}. $$
-Wykonując iterację prostą kolejno tych trzech równań, $r_j$ powinno zbiegać do szukanej wartości.</p>
-
-<h3 id="implementacja-algorytmu">Implementacja algorytmu</h3>
-<p>Następujący kod w C++ wykonuje wyżej opisany algorytm:</p>
-<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">float</span> <span class="n">r_j</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">;</span> <span class="c1">// początkowa wartość dla r_j</span>
-<span class="kt">float</span> <span class="n">r_z</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">;</span> <span class="c1">// promień oribty Ziemi</span>
-<span class="kt">float</span> <span class="n">delta_t</span> <span class="o">=</span> <span class="mf">1.202</span><span class="p">;</span> <span class="c1">// odstęp czasu między 23.11.2024 a 05.02.2026</span>
-<span class="c1">// (w latach, bo III prawo Keplera używa tych jednostek)</span>
-<span class="kt">float</span> <span class="n">t_1</span> <span class="o">=</span> <span class="mi">327</span><span class="p">;</span> <span class="c1">// 23.11 - liczba dni po 1 stycznia</span>
-<span class="kt">float</span> <span class="n">t_2</span> <span class="o">=</span> <span class="mi">36</span><span class="p">;</span> <span class="c1">// 05.02</span>
-<span class="kt">float</span> <span class="n">lambda_j1</span> <span class="o">=</span> <span class="mf">77.77</span> <span class="o">*</span> <span class="mf">3.1415</span> <span class="o">/</span> <span class="mi">180</span><span class="p">;</span> <span class="c1">// długość ekliptyczna Jowisza dla odpowiednich dat</span>
-<span class="kt">float</span> <span class="n">lambda_j2</span> <span class="o">=</span> <span class="mf">106.58</span> <span class="o">*</span> <span class="mf">3.1415</span> <span class="o">/</span> <span class="mi">180</span><span class="p">;</span>
-
-<span class="c1">// początkowe wartości dla kątów</span>
-<span class="kt">float</span> <span class="n">theta_1</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
-<span class="kt">float</span> <span class="n">theta_2</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
-
-<span class="c1">// iterujemy 10 razy, aby mieć pewność zbieżności</span>
-<span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
-    <span class="c1">// iterujemy kąty</span>
-    <span class="n">theta_1</span> <span class="o">=</span> <span class="n">calc_theta</span><span class="p">(</span><span class="n">r_z</span><span class="p">,</span> <span class="n">r_j</span><span class="p">,</span> <span class="n">t_1</span><span class="p">,</span> <span class="n">lambda_j1</span><span class="p">,</span> <span class="n">theta_1</span><span class="p">);</span>	
-    <span class="n">theta_2</span> <span class="o">=</span> <span class="n">calc_theta</span><span class="p">(</span><span class="n">r_z</span><span class="p">,</span> <span class="n">r_j</span><span class="p">,</span> <span class="n">t_2</span><span class="p">,</span> <span class="n">lambda_j2</span><span class="p">,</span> <span class="n">theta_2</span><span class="p">);</span>	
-
-    <span class="c1">// obliczamy dłguość ekliptyczną Słońca z Ziemi </span>
-    <span class="kt">float</span> <span class="n">lambda_z1</span> <span class="o">=</span> <span class="n">clamp</span><span class="p">((</span><span class="n">t_1</span> <span class="o">-</span> <span class="mf">80.0</span><span class="p">)</span> <span class="o">*</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="mf">3.1415</span> <span class="o">/</span> <span class="mf">365.25</span><span class="p">);</span>
-    <span class="kt">float</span> <span class="n">lambda_z2</span> <span class="o">=</span> <span class="n">clamp</span><span class="p">((</span><span class="n">t_2</span> <span class="o">-</span> <span class="mf">80.0</span><span class="p">)</span> <span class="o">*</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="mf">3.1415</span> <span class="o">/</span> <span class="mf">365.25</span><span class="p">);</span>
-
-    <span class="c1">// obliczamy i wyświetlamy r_j</span>
-    <span class="n">r_j</span> <span class="o">=</span> <span class="n">pow</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mf">3.1415</span> <span class="o">*</span> <span class="n">delta_t</span> <span class="o">/</span> <span class="p">(</span><span class="n">theta_2</span> <span class="o">+</span> <span class="n">lambda_z2</span> <span class="o">-</span> <span class="n">theta_1</span> <span class="o">-</span> <span class="n">lambda_z1</span><span class="p">),</span> <span class="mf">2.0</span><span class="p">);</span>
-    <span class="n">r_j</span> <span class="o">=</span> <span class="n">pow</span><span class="p">(</span><span class="n">r_j</span><span class="p">,</span> <span class="mf">1.0</span><span class="o">/</span><span class="mf">3.0</span><span class="p">);</span>
-    <span class="n">std</span><span class="o">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">r_j</span> <span class="o">&lt;&lt;</span> <span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
-<span class="p">}</span>
-</code></pre></div></div>
-<p>Funkcja <code class="language-plaintext highlighter-rouge">clamp()</code> ogranicza kąt do przedziału $\langle 0, 2\pi)$. Funkcja <code class="language-plaintext highlighter-rouge">calc_theta()</code> oblicza kąt zgodnie ze wcześniejszym wzorem:</p>
-<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">float</span> <span class="nf">calc_theta</span><span class="p">(</span><span class="kt">float</span> <span class="n">r_z</span><span class="p">,</span> <span class="kt">float</span> <span class="n">r_j</span><span class="p">,</span> <span class="kt">float</span> <span class="n">t</span><span class="p">,</span> <span class="kt">float</span> <span class="n">lambda_j</span><span class="p">,</span> <span class="kt">float</span> <span class="n">theta</span><span class="p">)</span> <span class="p">{</span>
-    <span class="kt">float</span> <span class="n">lambda_z</span> <span class="o">=</span> <span class="n">clamp</span><span class="p">((</span><span class="n">t</span> <span class="o">-</span> <span class="mf">80.0</span><span class="p">)</span> <span class="o">*</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="mf">3.1415</span> <span class="o">/</span> <span class="mf">365.25</span><span class="p">);</span>
-    <span class="kt">float</span> <span class="n">part1</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="p">(</span><span class="n">r_z</span> <span class="o">/</span> <span class="n">r_j</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">r_z</span> <span class="o">/</span> <span class="n">r_j</span><span class="p">)</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">r_z</span> <span class="o">/</span> <span class="n">r_j</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">));</span>
-    <span class="kt">float</span> <span class="n">part2</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">lambda_z</span> <span class="o">-</span> <span class="n">lambda_j</span><span class="p">);</span>
-    <span class="k">return</span> <span class="n">asin</span><span class="p">(</span><span class="n">part1</span> <span class="o">*</span> <span class="n">part2</span><span class="p">);</span>
-<span class="p">}</span>
-</code></pre></div></div>
-
-<p>Wyjście programu prezentuje się następująco:</p>
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>3.26988
-4.66455
-5.04167
-5.11907
-5.13377
-5.13651
-5.13702
-5.13712
-5.13714
-</code></pre></div></div>
-<p>Widzimy, że wynik zmierza do stabilnej wartości
-$$\boxed{r_j=5.14 \text{au}.}$$
-Dla porównania, <a href="https://en.wikipedia.org/wiki/Jupiter" target="_blank">literaturowa wartość</a> półosi wielkiej Jowisza to $5.2 \text{au}$. Na niewielką rozbieżność wyników wpływają oczywiście niepewność wyznaczenia współrzędnych planety oraz założenie o kołowości i współpłaszczyznowości orbit.</p>]]></content><author><name></name></author><category term="polish" /><summary type="html"><![CDATA[Naszym celem jest wyznaczenie promienia oribty Jowisza na podstawie dwóch zdjęć, na których planeta ta jest widoczna na tle pobliskich gwiazd, wykonanych w odstępie nieco ponad roku.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://localhost:4000/assets/images/2026-02-08/23_11_2024.jpg" /><media:content medium="image" url="http://localhost:4000/assets/images/2026-02-08/23_11_2024.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+</div>]]></content><author><name></name></author><category term="polish" /><summary type="html"><![CDATA[Czy możliwe jest, aby na którejkolwiek z planet Układu Słonecznego Słońce zaszło, a następnie od razu wzeszło, wszystko po zachodniej stronie nieba? Aby zjawisko takie miało miejsce, chwilowa prędkość ruchu Słońca po ekliptyce planety musi być większa niż prędkość obrotu sfery niebieskiej, wynikającej z obrotu planety wokół własnej osi.]]></summary></entry></feed>
